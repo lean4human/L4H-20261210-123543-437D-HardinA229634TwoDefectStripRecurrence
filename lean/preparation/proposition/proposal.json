@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$ count the row-major canonical three-colourings of an $n\\times5$ array with exactly two defects, as defined below. Prove that Hardin’s empirical recurrence holds over the integers for every integer $n\\ge 21$:",
+      "id": "array-domain",
+      "lean_fragment": "def hardin229634Count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin n × Fin 5 → Fin 3 =>\n    @Hardin229634Canonical (Fin n × Fin 5)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold Hardin229634Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin n × Fin 5 → Fin 3 =>\n    hardin229634Defects hardin229634Horizontal hardin229634Between\n      (List.ofFn fun i j => A (i, j)) = 2 ∧\n    (@Hardin229634Canonical (Fin n × Fin 5)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\ge 1$, use the colours $0,1,2$. Scan the cells row by row from top to bottom and left to right in each row. For every cell of colour $c$, each smaller colour must have appeared in an earlier cell. Any initial segment of the available colours is allowed.",
+      "id": "canonical-order",
+      "lean_fragment": "-- A smaller colour must have appeared at an earlier site.\ndef Hardin229634Canonical {C : Type*} [LT C] {k : ℕ} (P : C → Fin k) : Prop :=\n  ∀ i b, b < P i → ∃ j, j < i ∧ P j = b\n\n-- The lifted order on cells has row-major rank 5 * i + j.\ndef hardin229634Count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin n × Fin 5 → Fin 3 =>\n    @Hardin229634Canonical (Fin n × Fin 5)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold Hardin229634Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin n × Fin 5 → Fin 3 =>\n    hardin229634Defects hardin229634Horizontal hardin229634Between\n      (List.ofFn fun i j => A (i, j)) = 2 ∧\n    (@Hardin229634Canonical (Fin n × Fin 5)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bonds are $(i,j)$ with $(i,j+1)$, $(i,j)$ with $(i+1,j+1)$, and $(i,j+1)$ with $(i+1,j)$ whenever both cells exist. Count each such bond once. A defect is a bond with equal colours at its two cells. The boundary is free and there are no vertical bonds.",
+      "id": "horizontal-and-slanted-bonds",
+      "lean_fragment": "def hardin229634Horizontal : Finset (Fin 5 × Fin 5) :=\n  Finset.univ.image fun j : Fin 4 => (j.castSucc, j.succ)\n\ndef hardin229634Antidiagonal : Finset (Fin 5 × Fin 5) :=\n  Finset.univ.image fun j : Fin 4 => (j.succ, j.castSucc)\n\ndef hardin229634Between : Finset (Fin 5 × Fin 5) :=\n  hardin229634Antidiagonal ∪ hardin229634Antidiagonal.image Prod.swap",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count each such bond once. A defect is a bond with equal colours at its two cells.",
+      "id": "equal-colour-defects",
+      "lean_fragment": "def hardin229634BondDefects {q k : ℕ}\n    (E : Finset (Fin k × Fin k)) (r t : Hardin229634Row q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\ndef hardin229634TailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    Hardin229634Row q k → List (Hardin229634Row q k) → ℕ\n  | _, [] => 0\n  | r, t :: ts =>\n    hardin229634BondDefects V r t + hardin229634BondDefects H t t +\n      hardin229634TailDefects H V t ts\n\ndef hardin229634Defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (Hardin229634Row q k) → ℕ\n  | [] => 0\n  | r :: rs => hardin229634BondDefects H r r + hardin229634TailDefects H V r rs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with exactly two defects, as defined below.",
+      "id": "exactly-two",
+      "lean_fragment": "  (Finset.univ.filter fun A : Fin n × Fin 5 → Fin 3 =>\n    hardin229634Defects hardin229634Horizontal hardin229634Between\n      (List.ofFn fun i j => A (i, j)) = 2 ∧\n    (@Hardin229634Canonical (Fin n × Fin 5)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "holds over the integers for every integer $n\\ge 21$:",
+      "id": "index-range",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (hardin229634Count (t + 21) : ℤ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ count the row-major canonical three-colourings of an $n\\times5$ array with exactly two defects, as defined below. Prove that Hardin’s empirical recurrence holds over the integers for every integer $n\\ge 21$:\n\n$$\n\\begin{aligned}\na(n) &= 42a(n-1) - 723a(n-2) + 6569a(n-3) - 33687a(n-4) \\\\\n&\\quad + 94839a(n-5) - 116010a(n-6) - 55215a(n-7) + 305043a(n-8) \\\\\n&\\quad - 230994a(n-9) - 118011a(n-10) + 243513a(n-11) - 84933a(n-12) \\\\\n&\\quad - 40719a(n-13) + 42804a(n-14) - 14887a(n-15) + 2598a(n-16) \\\\\n&\\quad - 228a(n-17) + 8a(n-18)\n\\end{aligned}\n$$",
+      "id": "integer-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (hardin229634Count (t + 21) : ℤ) =\n      42 * hardin229634Count (t + 20) - 723 * hardin229634Count (t + 19) + 6569 * hardin229634Count (t + 18)\n      - 33687 * hardin229634Count (t + 17) + 94839 * hardin229634Count (t + 16) - 116010 * hardin229634Count (t + 15)\n      - 55215 * hardin229634Count (t + 14) + 305043 * hardin229634Count (t + 13) - 230994 * hardin229634Count (t + 12)\n      - 118011 * hardin229634Count (t + 11) + 243513 * hardin229634Count (t + 10) - 84933 * hardin229634Count (t + 9)\n      - 40719 * hardin229634Count (t + 8) + 42804 * hardin229634Count (t + 7) - 14887 * hardin229634Count (t + 6)\n      + 2598 * hardin229634Count (t + 5) - 228 * hardin229634Count (t + 4) + 8 * hardin229634Count (t + 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-34881c042c9f1f15cf598792760e236568530012",
+  "reading": {
+    "en": {
+      "contribution": "The portal target specifies the finite array count and all eighteen signed terms as an integer equality at every height from 21 onward. It makes the colour order and free boundary explicit.",
+      "credit": "R. H. Hardin is credited for OEIS A229634 and its empirical recurrence. The entry is dated 27 September 2013. TrureTuring registered the all-index question in issue 31328 and proved it in HardinA229634Strip.result.",
+      "motivation": "Counting colourings with exactly two equal-colour bonds becomes feasible for large heights if eighteen previous counts determine each next term. These canonical colourings describe a fixed-energy sector of a finite three-state antiferromagnetic Potts strip, with global colour relabellings identified.",
+      "statement": "Let $a(n)$ count the row-major canonical three-colourings of an $n\\times5$ array with exactly two defects, as defined below. Prove that Hardin’s empirical recurrence holds over the integers for every integer $n\\ge 21$:\n\n$$\n\\begin{aligned}\na(n) &= 42a(n-1) - 723a(n-2) + 6569a(n-3) - 33687a(n-4) \\\\\n&\\quad + 94839a(n-5) - 116010a(n-6) - 55215a(n-7) + 305043a(n-8) \\\\\n&\\quad - 230994a(n-9) - 118011a(n-10) + 243513a(n-11) - 84933a(n-12) \\\\\n&\\quad - 40719a(n-13) + 42804a(n-14) - 14887a(n-15) + 2598a(n-16) \\\\\n&\\quad - 228a(n-17) + 8a(n-18)\n\\end{aligned}\n$$",
+      "title": "Hardin’s recurrence for width-five three-colour arrays with two defects (OEIS A229634)"
+    },
+    "zh": {
+      "contribution": "题仓以有限数组的精确计数为基础，明确行优先颜色顺序与自由边界，并要求由十八个带符号的滞后项给出的整数等式在所有至少为 21 的高度成立。",
+      "credit": "OEIS A229634 条目及经验递推归功于 R. H. Hardin，条目署期为 2013 年 9 月 27 日。TrureTuring 在议题 31328 登记了全指标问题，并在 HardinA229634Strip.result 中证明了递推。",
+      "motivation": "若每个后续项都由前十八项决定，就能用有限个初值计算任意高度的双缺陷计数。这些规范数组也描述有限三态反铁磁 Potts 条带的一个固定能量层，其中整体颜色重标记视为等价。",
+      "statement": "设 $a(n)$ 为满足下列行优先编号规则、恰有两个缺陷的 $n\\times5$ 三色数组数。证明 Hardin 给出的经验递推对每个整数 $n\\ge 21$ 都在整数中成立。\n\n$$\n\\begin{aligned}\na(n) &= 42a(n-1) - 723a(n-2) + 6569a(n-3) - 33687a(n-4) \\\\\n&\\quad + 94839a(n-5) - 116010a(n-6) - 55215a(n-7) + 305043a(n-8) \\\\\n&\\quad - 230994a(n-9) - 118011a(n-10) + 243513a(n-11) - 84933a(n-12) \\\\\n&\\quad - 40719a(n-13) + 42804a(n-14) - 14887a(n-15) + 2598a(n-16) \\\\\n&\\quad - 228a(n-17) + 8a(n-18)\n\\end{aligned}\n$$",
+      "title": "Hardin 的宽五双缺陷三色数组递推（OEIS A229634）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123543-437D-HardinA229634TwoDefectStripRecurrence",
+  "review_scope": {
+    "boundary_cases": "At t = 0 the identity starts at height 21 and its last lag is height 3. At array edges only pairs with both cells present contribute.",
+    "correspondence": {
+      "conclusion": "The target asserts equality of the count and the complete signed eighteen-lag expression in the integers at each admissible height.",
+      "correspondence": "The source height n equals t + 21 for a unique natural t. The term at lag k uses t + (21 - k), and the coefficient at each lag is copied with its sign.",
+      "definitions": "The count filters all arrays into three available colours using a row-major first-appearance order and exactly two equal-colour horizontal or slanted bonds.",
+      "hypotheses": "The recurrence requires only an integer height at least 21. Each lag uses the same finite count, with free boundaries, width five and defect budget two.",
+      "reviewer": "site-review-IJY0JHLYjEO2jnOhArVR3Ol1lRVFp8Dedskl9wR5NVA",
+      "scope": "The proof obligation is the single width-five two-defect recurrence of A229634. A229634 records a column-five identification in COMMENTS. A229637 and the recurrences for other widths have their own source coordinates.",
+      "source_statement": "OEIS A229634 NAME and OFFSET give the positive heights and literal width-five colouring count. The sole FORMULA entry is empirical and asserts the displayed recurrence for integers n > 20."
+    },
+    "dependencies": "The frozen target uses Mathlib and definitions in Target.lean. The separately cited proof uses the fixed upstream count and theorem at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "domains": "Heights start at one in the sequence, sites are finite row and column pairs, colours are indexed from zero to two and the recurrence is evaluated in the integers.",
+    "nonvacuity": "Natural t = 0 gives the first required equality at height 21. For any height at least two, start with 0,1,0,1,0 in every row and recolour the bottom-right cell to one. Its one horizontal and one slanted incident bond are then the only defects.",
+    "preparer": "site-publication-34881c042c9f1f15cf598792760e236568530012",
+    "reviewer": "site-review-IJY0JHLYjEO2jnOhArVR3Ol1lRVFp8Dedskl9wR5NVA",
+    "source_sha256": "09ba1b45a41f6623dc6c10dcd4e7946679cf2e6a2f56737c06b25b942fdc580a",
+    "target_digest": "373c40cf0be4a4cf06ae8f3f2a26cf6ba00c6c88e3fc743a7879710a805a4742"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "A229634, sequence name (%N), OFFSET (%O), and FORMULA (%F), sole line beginning “Empirical: a(n) = 42*a(n-1)” and ending “for n > 20.”",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin supplied the empirical recurrence in the OEIS entry. TrureTuring preregistered the all-index question in issue #31328 and subsequently proved the displayed recurrence from the literal colouring count at every index n ≥ 21 in HardinA229634Strip.result.",
+    "revision": "34881c042c9f1f15cf598792760e236568530012",
+    "sha256": "09ba1b45a41f6623dc6c10dcd4e7946679cf2e6a2f56737c06b25b942fdc580a"
+  },
+  "source_digest": "09ba1b45a41f6623dc6c10dcd4e7946679cf2e6a2f56737c06b25b942fdc580a",
+  "sources": {
+    "README.md": {
+      "sha256": "09ba1b45a41f6623dc6c10dcd4e7946679cf2e6a2f56737c06b25b942fdc580a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Horizontal bonds within a row and both slants between consecutive rows.\ndef hardin229634Horizontal : Finset (Fin 5 × Fin 5) :=\n  Finset.univ.image fun j : Fin 4 => (j.castSucc, j.succ)\n\ndef hardin229634Antidiagonal : Finset (Fin 5 × Fin 5) :=\n  Finset.univ.image fun j : Fin 4 => (j.succ, j.castSucc)\n\ndef hardin229634Between : Finset (Fin 5 × Fin 5) :=\n  hardin229634Antidiagonal ∪ hardin229634Antidiagonal.image Prod.swap\n\nabbrev Hardin229634Row (q k : ℕ) := Fin k → Fin q\n\ndef hardin229634BondDefects {q k : ℕ}\n    (E : Finset (Fin k × Fin k)) (r t : Hardin229634Row q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\ndef hardin229634TailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    Hardin229634Row q k → List (Hardin229634Row q k) → ℕ\n  | _, [] => 0\n  | r, t :: ts =>\n    hardin229634BondDefects V r t + hardin229634BondDefects H t t +\n      hardin229634TailDefects H V t ts\n\ndef hardin229634Defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (Hardin229634Row q k) → ℕ\n  | [] => 0\n  | r :: rs => hardin229634BondDefects H r r + hardin229634TailDefects H V r rs\n\n-- A smaller colour must have appeared at an earlier site.\ndef Hardin229634Canonical {C : Type*} [LT C] {k : ℕ} (P : C → Fin k) : Prop :=\n  ∀ i b, b < P i → ∃ j, j < i ∧ P j = b\n\n-- The lifted order on cells has row-major rank 5 * i + j.\ndef hardin229634Count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin n × Fin 5 → Fin 3 =>\n    @Hardin229634Canonical (Fin n × Fin 5)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold Hardin229634Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin n × Fin 5 → Fin 3 =>\n    hardin229634Defects hardin229634Horizontal hardin229634Between\n      (List.ofFn fun i j => A (i, j)) = 2 ∧\n    (@Hardin229634Canonical (Fin n × Fin 5)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (hardin229634Count (t + 21) : ℤ) =\n      42 * hardin229634Count (t + 20) - 723 * hardin229634Count (t + 19) + 6569 * hardin229634Count (t + 18)\n      - 33687 * hardin229634Count (t + 17) + 94839 * hardin229634Count (t + 16) - 116010 * hardin229634Count (t + 15)\n      - 55215 * hardin229634Count (t + 14) + 305043 * hardin229634Count (t + 13) - 230994 * hardin229634Count (t + 12)\n      - 118011 * hardin229634Count (t + 11) + 243513 * hardin229634Count (t + 10) - 84933 * hardin229634Count (t + 9)\n      - 40719 * hardin229634Count (t + 8) + 42804 * hardin229634Count (t + 7) - 14887 * hardin229634Count (t + 6)\n      + 2598 * hardin229634Count (t + 5) - 228 * hardin229634Count (t + 4) + 8 * hardin229634Count (t + 3)\n",
+    "state": "preparing",
+    "target_digest": "373c40cf0be4a4cf06ae8f3f2a26cf6ba00c6c88e3fc743a7879710a805a4742"
+  },
+  "target_id": "proposition"
+}
