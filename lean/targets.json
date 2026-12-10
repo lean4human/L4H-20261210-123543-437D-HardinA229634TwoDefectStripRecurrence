@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-123543-437D-HardinA229634TwoDefectStripRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ count the row-major canonical three-colourings of an $n\\times5$ array with exactly two defects, as defined below. Prove that Hardin’s empirical recurrence holds over the integers for every integer $n\\ge 21$:\n\n$$\n\\begin{aligned}\na(n) &= 42a(n-1) - 723a(n-2) + 6569a(n-3) - 33687a(n-4) \\\\\n&\\quad + 94839a(n-5) - 116010a(n-6) - 55215a(n-7) + 305043a(n-8) \\\\\n&\\quad - 230994a(n-9) - 118011a(n-10) + 243513a(n-11) - 84933a(n-12) \\\\\n&\\quad - 40719a(n-13) + 42804a(n-14) - 14887a(n-15) + 2598a(n-16) \\\\\n&\\quad - 228a(n-17) + 8a(n-18)\n\\end{aligned}\n$$",
+          "title": "Hardin’s recurrence for width-five three-colour arrays with two defects (OEIS A229634)",
+          "value": "The recurrence makes it possible to compute exact counts for arbitrarily many rows from a finite set of earlier counts. These counts also give the fixed-energy sector with two monochromatic bonds of the three-state antiferromagnetic Potts model on this finite strip."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为满足下列行优先编号规则、恰有两个缺陷的 $n\\times5$ 三色数组数。证明 Hardin 给出的经验递推对每个整数 $n\\ge 21$ 都在整数中成立。\n\n$$\n\\begin{aligned}\na(n) &= 42a(n-1) - 723a(n-2) + 6569a(n-3) - 33687a(n-4) \\\\\n&\\quad + 94839a(n-5) - 116010a(n-6) - 55215a(n-7) + 305043a(n-8) \\\\\n&\\quad - 230994a(n-9) - 118011a(n-10) + 243513a(n-11) - 84933a(n-12) \\\\\n&\\quad - 40719a(n-13) + 42804a(n-14) - 14887a(n-15) + 2598a(n-16) \\\\\n&\\quad - 228a(n-17) + 8a(n-18)\n\\end{aligned}\n$$",
+          "title": "Hardin 的宽五双缺陷三色数组递推（OEIS A229634）",
+          "value": "递推使任意行数的精确计数都可由有限个早期项算出。这些计数也描述了有限条带上三态反铁磁 Potts 模型恰有两个同色边的固定能量层。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "A229634, sequence name (%N), OFFSET (%O), and FORMULA (%F), sole line beginning “Empirical: a(n) = 42*a(n-1)” and ending “for n > 20.”",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin supplied the empirical recurrence in the OEIS entry. TrureTuring preregistered the all-index question in issue #31328 and subsequently proved the displayed recurrence from the literal colouring count at every index n ≥ 21 in HardinA229634Strip.result.",
+        "revision": "34881c042c9f1f15cf598792760e236568530012",
+        "sha256": "09ba1b45a41f6623dc6c10dcd4e7946679cf2e6a2f56737c06b25b942fdc580a"
+      },
+      "state": "preparing",
+      "target_digest": "373c40cf0be4a4cf06ae8f3f2a26cf6ba00c6c88e3fc743a7879710a805a4742"
+    }
+  }
 }
