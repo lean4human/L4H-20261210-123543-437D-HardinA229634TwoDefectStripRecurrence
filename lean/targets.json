@@ -24,6 +24,30 @@
           "value": "递推使任意行数的精确计数都可由有限个早期项算出。这些计数也描述了有限条带上三态反铁磁 Potts 模型恰有两个同色边的固定能量层。"
         }
       },
+      "review": {
+        "boundary_cases": "At t = 0 the identity starts at height 21 and its last lag is height 3. At array edges only pairs with both cells present contribute.",
+        "correspondence": {
+          "conclusion": "The target asserts equality of the count and the complete signed eighteen-lag expression in the integers at each admissible height.",
+          "correspondence": "The source height n equals t + 21 for a unique natural t. The term at lag k uses t + (21 - k), and the coefficient at each lag is copied with its sign.",
+          "definitions": "The count filters all arrays into three available colours using a row-major first-appearance order and exactly two equal-colour horizontal or slanted bonds.",
+          "hypotheses": "The recurrence requires only an integer height at least 21. Each lag uses the same finite count, with free boundaries, width five and defect budget two.",
+          "reviewer": "site-review-IJY0JHLYjEO2jnOhArVR3Ol1lRVFp8Dedskl9wR5NVA",
+          "scope": "The proof obligation is the single width-five two-defect recurrence of A229634. A229634 records a column-five identification in COMMENTS. A229637 and the recurrences for other widths have their own source coordinates.",
+          "source_statement": "OEIS A229634 NAME and OFFSET give the positive heights and literal width-five colouring count. The sole FORMULA entry is empirical and asserts the displayed recurrence for integers n > 20."
+        },
+        "dependencies": "The frozen target uses Mathlib and definitions in Target.lean. The separately cited proof uses the fixed upstream count and theorem at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "domains": "Heights start at one in the sequence, sites are finite row and column pairs, colours are indexed from zero to two and the recurrence is evaluated in the integers.",
+        "evidence": {
+          "audit_sha256": "81afa9a6b6dfaf832159e583e2b3adae14576b926ab4371e96c112975091f5d0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e9710e2f23955aa23138f71a771dda1956fe072b9cf399c0fdcb78079979cd0e"
+        },
+        "nonvacuity": "Natural t = 0 gives the first required equality at height 21. For any height at least two, start with 0,1,0,1,0 in every row and recolour the bottom-right cell to one. Its one horizontal and one slanted incident bond are then the only defects.",
+        "preparer": "site-publication-34881c042c9f1f15cf598792760e236568530012",
+        "reviewer": "site-review-IJY0JHLYjEO2jnOhArVR3Ol1lRVFp8Dedskl9wR5NVA",
+        "source_sha256": "09ba1b45a41f6623dc6c10dcd4e7946679cf2e6a2f56737c06b25b942fdc580a",
+        "target_digest": "373c40cf0be4a4cf06ae8f3f2a26cf6ba00c6c88e3fc743a7879710a805a4742"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "34881c042c9f1f15cf598792760e236568530012",
         "sha256": "09ba1b45a41f6623dc6c10dcd4e7946679cf2e6a2f56737c06b25b942fdc580a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "373c40cf0be4a4cf06ae8f3f2a26cf6ba00c6c88e3fc743a7879710a805a4742"
     }
   }

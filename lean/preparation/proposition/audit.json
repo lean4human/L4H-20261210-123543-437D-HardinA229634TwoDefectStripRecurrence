@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The internal definition also accepts height zero. All heights used in the recurrence are at least three, so that extension has no effect.",
+      "clause": "array-domain",
+      "conclusion": "The cardinality is the literal a(n) used on both sides of the source identity.",
+      "definitions": "Fin n and Fin 5 specify the rows and columns. Fin 3 supplies labels zero, one and two, and the result of the filter is a natural cardinality.",
+      "dependencies": "The finite enumeration uses Finset.univ, the finite function space and List.ofFn for the ordered list of rows.",
+      "hypotheses": "The sequence offset starts at positive heights. The same width, palette, canonical filter and two-defect filter are used at each height.",
+      "nonvacuity": "The listed first term is twelve. The single row 0,0,1,1,0 qualifies since its two equal pairs are its first and third bonds and zero first appears before one.",
+      "quantifiers": "For each height n the filter ranges over every function from the n by five array of sites into the three-colour set.",
+      "scope_and_credit": "The array domain and palette are from Hardin’s OEIS sequence name at HTML line 131. The positive offset is at line 184.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first cell a smaller label cannot have appeared, so its colour is zero. A two-colour array introduces zero before one.",
+      "clause": "canonical-order",
+      "conclusion": "The row-major condition selects the representative whose distinct colours first appear in increasing order.",
+      "definitions": "The lift of finProdFinEquiv orders cells by five times the row index plus the column index.",
+      "dependencies": "Target.lean states the canonical predicate explicitly and equips the filter with decidability from the finite lifted order.",
+      "hypotheses": "Actual colours may form an initial segment of the palette. The exact-defect filter is conjoined with this independent ordering condition.",
+      "nonvacuity": "The one-row example 0,0,1,1,0 shows that a canonical array can satisfy the defect condition while leaving colour two unused.",
+      "quantifiers": "The predicate quantifies over every cell and every colour below its label and requires an earlier cell for each smaller colour.",
+      "scope_and_credit": "Hardin’s NAME specifies colours introduced in row-major 0..2 order. The explicit per-cell rule expresses that normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The four column steps stop at the last column pair. The list of consecutive rows stops at the last row and supplies free boundaries.",
+      "clause": "horizontal-and-slanted-bonds",
+      "conclusion": "The bond sets give the horizontal, diagonal and antidiagonal connections specified by the source.",
+      "definitions": "Fin 4 yields the adjacent columns through castSucc and succ. Swapping the antidiagonal pair supplies the other slope.",
+      "dependencies": "The two finite column-pair sets for inter-row edges are disjoint. The row recursion visits each consecutive pair once.",
+      "hypotheses": "Both endpoints must be present. Each pair has column difference one, and an inter-row edge also has row difference one.",
+      "nonvacuity": "At height one there are four horizontal edges. At height two each row contributes four horizontal edges and the successive row pair contributes eight slants.",
+      "quantifiers": "Within each row the four adjacent-column pairs are used. Across each consecutive row pair the four pairs of each slope are used.",
+      "scope_and_credit": "The three bond directions are from Hardin’s NAME. Free ends follow from the array geometry described in the dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty tail contributes zero, and for one row the recursion leaves only the horizontal defect count.",
+      "clause": "equal-colour-defects",
+      "conclusion": "The recursion returns the number of monochromatic bonds in the array.",
+      "definitions": "The bond filter tests exact equality of endpoint colours, and the recursive sum adds the resulting cardinalities.",
+      "dependencies": "The finite-set card counts an edge once, and the first-row term together with the tail visits every row exactly once.",
+      "hypotheses": "Only edges in the horizontal and inter-row pair sets contribute. Each contact contributes one precisely when its two colours agree.",
+      "nonvacuity": "The row 0,0,1,1,0 has two defects, at its first and third horizontal bonds.",
+      "quantifiers": "Each row is visited once for horizontal defects, and each pair of consecutive rows is visited once for slanted defects.",
+      "scope_and_credit": "The interpretation of a mistake follows the defective-colouring count. The fixed dossier gives the same monochromatic-bond definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two-defect filter applies at height one as well as every height in the recurrence, and the width stays five.",
+      "clause": "exactly-two",
+      "conclusion": "The identity uses the exact two-defect sector consistently in the leading count and in each lagged count.",
+      "definitions": "The count is the cardinality of the arrays that satisfy both the exact defect count and the canonical-order predicate.",
+      "dependencies": "The fixed horizontal and between-row sets feed the recursive defect counter before the equality check and canonical filter.",
+      "hypotheses": "Each admitted array has exactly two monochromatic bonds. An array with zero, one or at least three defects fails this filter.",
+      "nonvacuity": "At every height at least two, put 0,1,0,1,0 in every row and recolour the bottom-right cell from zero to one. Its two incident edges, one horizontal and one slanted, are the only monochromatic edges.",
+      "quantifiers": "The same equality to two is imposed on every candidate array in the finite count at every height.",
+      "scope_and_credit": "The exact budget two is stated in the source NAME. Related one-defect sequences given in the dossier have distinct domains.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the equality is for height 21, and the arguments of its eighteen lagged counts run from 20 down to 3.",
+      "clause": "index-range",
+      "conclusion": "The universal quantifier requires the equality at each such height, including the start and every subsequent height.",
+      "definitions": "Heights are natural in the count. Subtracting 21 from an admissible integer height gives a unique natural parameter.",
+      "dependencies": "The shifted positive lag arguments avoid natural subtraction while preserving every source lag index.",
+      "hypotheses": "The sole index restriction is Hardin’s n > 20. No upper limit or data-agreement premise appears in the target.",
+      "nonvacuity": "The parameter set includes zero and all successors, so it covers the entire infinite range in the source.",
+      "quantifiers": "The source quantifies over every integer n at least 21. Its full range is represented by every natural t at n = t + 21.",
+      "scope_and_credit": "The range comes from the OEIS FORMULA line 241. The linked finite data table is evidence in the entry rather than a bound on the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last coefficient is positive eight at lag eighteen. The earliest required lagged height is three when the leading height is 21.",
+      "clause": "integer-recurrence",
+      "conclusion": "The ordered signed coefficients from lag one to eighteen are 42, -723, 6569, -33687, 94839, -116010, -55215, 305043, -230994, -118011, 243513, -84933, -40719, 42804, -14887, 2598, -228 and 8.",
+      "definitions": "The left count is coerced to the integers, which are also the type of the arithmetic and of the coerced counts on the right.",
+      "dependencies": "Target.lean uses Mathlib for the finite count and integer arithmetic. Solution.lean cites the same positive equality from the fixed upstream theorem.",
+      "hypotheses": "All arguments use the same canonical width-five two-defect count. The lag at position k is the shifted height minus k.",
+      "nonvacuity": "The equality is presented as a proposition to prove over the entire range, with no hypothesis that the numerical recurrence already holds.",
+      "quantifiers": "All eighteen terms and their leading equality are required together for each natural t representing a source height.",
+      "scope_and_credit": "Hardin is credited for the empirical FORMULA in A229634. TrureTuring registered its universal validity as issue 31328 and supplied the positive proof in HardinA229634Strip.result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e9710e2f23955aa23138f71a771dda1956fe072b9cf399c0fdcb78079979cd0e",
+  "repository": "lean4human/L4H-20261210-123543-437D-HardinA229634TwoDefectStripRecurrence",
+  "reviewer_operation": "site-review-IJY0JHLYjEO2jnOhArVR3Ol1lRVFp8Dedskl9wR5NVA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS A229634 NAME at line 131 specifies positive-height width-five arrays through the OFFSET at line 184 and fixes the three-colour palette, row-major first introductions, and exactly two mistakes on horizontal, diagonal and antidiagonal bonds. The archived dossier spells out endpoint equality and free boundaries. The sole FORMULA line 241 gives the signed eighteen-lag identity for n > 20 and labels it empirical. The bilingual fields, frozen README and Target.lean preserve those clauses, using integer equality and t + 21 for every natural t. COMMENTS identifies the fifth column of A229637, and the linked b-file and sample arrays give finite data. These items carry no further empirical formula in A229634.",
+  "source_digest": "09ba1b45a41f6623dc6c10dcd4e7946679cf2e6a2f56737c06b25b942fdc580a",
+  "target_id": "proposition"
+}
